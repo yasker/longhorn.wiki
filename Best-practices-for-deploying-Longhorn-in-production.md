@@ -21,5 +21,6 @@
 1. For using a directory other than the default `/var/lib/longhorn` for storage, change the setting `Default Data Path` before installing the system.
     1. You can also use `Default node/disk configuration` feature to customize the default disk after installation. Remember to enable `Create default disk only on labeled node` if you want to use it.
 
-## Workload liveness check
+## Deploying workload
+### Pod automatic restart using liveness check
 Adding liveness check to workload can help automatically recovery from network caused interruption or node reboot/docker restart. See https://longhorn.io/docs/0.8.0/users-guide/recover-volume/ for details.
