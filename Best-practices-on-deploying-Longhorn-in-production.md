@@ -18,7 +18,7 @@
 1. Any extra disks must be written in the `/etc/fstab` to allow automatic mounting after the machine reboots.
 
 ## Pre-installation configuration
-1. For using a directory other than the default `/var/lib/longhorn` for storage, change the setting `Default Data Path` before starting the system.
+1. For using a directory other than the default `/var/lib/longhorn` for storage, change the setting `Default Data Path` before installing the system.
     1. You can also use `Default node/disk configuration` feature to customize the default disk after installation. Remember to enable `Create default disk only on labeled node` if you want to use it.
 
 ## Workload liveness check
