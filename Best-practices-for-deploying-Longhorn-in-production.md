@@ -9,6 +9,7 @@
 ### OS on the node
 1. Ubuntu 18.04
 1. CentOS 7/8
+3. Node filesystem. Must be EXT4 or XFS.
 
 ## Node and disk setup
 1. It's recommended to dedicate a disk for Longhorn storage for production, instead of using the root disk.
