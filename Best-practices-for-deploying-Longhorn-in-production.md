@@ -2,6 +2,7 @@
 1. Minimal of 3 nodes
 2. 4 vCPUs per node or more.
 3. 4 GiB per node or more.
+4. Disks with at least 70% free space.
 
 ## Software
 
