@@ -17,7 +17,7 @@
 1. Since Longhorn doesn't support sharding between the different disks at the moment, it's recommended to use LVM to aggregate all the disks for Longhorn into a single partition, so it can be easily extended in the future.
     1. Supporting disk sharding feature is tracking at https://github.com/longhorn/longhorn/issues/1061
 1. Any extra disks must be written in the `/etc/fstab` to allow automatic mounting after the machine reboots.
-1. Don't use symbolic link for the extra disks. Use `mount --bind` instead and make sure it's in the `fstab`. See [here](https://longhorn.io/docs/users-guide/multidisk/#use-an-alternative-path-for-disk-on-the-node) for details.
+1. Don't use symbolic link for the extra disks. Use `mount --bind` instead of `ln -s` and make sure it's in the `fstab`. See [here](https://longhorn.io/docs/users-guide/multidisk/#use-an-alternative-path-for-disk-on-the-node) for details.
 
 ## Pre-installation configuration
 1. For using a directory other than the default `/var/lib/longhorn` for storage, change the setting `Default Data Path` before installing the system.
