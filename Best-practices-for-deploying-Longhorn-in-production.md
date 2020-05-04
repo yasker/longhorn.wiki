@@ -13,7 +13,7 @@
 1. It's recommended to dedicate a disk for Longhorn storage for production, instead of using the root disk.
     1. If you need to use the root disk, use the default `minimal available storage percentage` setup which is 25%, and set `overprovisioning percentage` to 200% to minimize the chance of DiskPressure.
     1. If you're using a dedicated disk to Longhorn, you can lower the setting `minimal available storage percentage` to 10%.
-    1. On Overprovisioning percentage...
+    1. On Overprovisioning percentage, it depends on how much space does your volume use on average. For example, if your workload only used half of the available volume size, you can set Overprovisioning percentage to `200`, which means Longhorn will consider the disk has twice the schedulable size as it's full size minus the reserved space.
 1. Since Longhorn doesn't support sharding between the different disks at the moment, it's recommended to use LVM to aggregate all the disks for Longhorn into a single partition, so it can be easily extended in the future.
     1. Supporting disk sharding feature is tracking at https://github.com/longhorn/longhorn/issues/1061
 1. Any extra disks must be written in the `/etc/fstab` to allow automatic mounting after the machine reboots.
@@ -28,4 +28,6 @@
 Adding liveness check to workload can help automatically recovery from network caused interruption or node reboot/docker restart. See https://longhorn.io/docs/0.8.0/users-guide/recover-volume/ for details.
 
 ## Volume maintenance
-1. Recurring snapshot/backup can automatically clean up the system generated snapshot. Longhorn system will create snapshots automatically when rebuilding a replica.
+1. We highly recommend using the built-in backup feature of Longhorn.
+1. For each volume, schedule at least one recurring backup. If you must run Longhorn in production without backupstore, then schedule at least one recurring snapshot for each volume.
+1. Longhorn system will create snapshots automatically when rebuilding a replica. Recurring snapshot or backup can also automatically clean up the system generated snapshot.
