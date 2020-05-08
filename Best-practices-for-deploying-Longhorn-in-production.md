@@ -25,7 +25,7 @@
 
 ## Deploying workload
 ### Pod automatic restart using liveness check
-Adding liveness check to workload can help automatically recovery from network caused interruption or node reboot/docker restart. See https://longhorn.io/docs/0.8.0/users-guide/recover-volume/ for details.
+If you're using `ext4` as the filesystem of the volume, adding liveness check to workload can help automatically recovery from network caused interruption or node reboot/docker restart. See https://longhorn.io/docs/0.8.0/users-guide/recover-volume/ for details.
 
 ## Volume maintenance
 1. We highly recommend using the built-in backup feature of Longhorn.
