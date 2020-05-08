@@ -15,7 +15,6 @@
     1. If you're using a dedicated disk to Longhorn, you can lower the setting `minimal available storage percentage` to 10%.
     1. On Overprovisioning percentage, it depends on how much space does your volume use on average. For example, if your workload only used half of the available volume size, you can set Overprovisioning percentage to `200`, which means Longhorn will consider the disk has twice the schedulable size as it's full size minus the reserved space.
 1. Since Longhorn doesn't support sharding between the different disks at the moment, it's recommended to use LVM to aggregate all the disks for Longhorn into a single partition, so it can be easily extended in the future.
-    1. Supporting disk sharding feature is tracking at https://github.com/longhorn/longhorn/issues/1061
 1. Any extra disks must be written in the `/etc/fstab` to allow automatic mounting after the machine reboots.
 1. Don't use symbolic link for the extra disks. Use `mount --bind` instead of `ln -s` and make sure it's in the `fstab`. See [here](https://longhorn.io/docs/users-guide/multidisk/#use-an-alternative-path-for-disk-on-the-node) for details.
 
