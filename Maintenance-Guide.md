@@ -1,4 +1,6 @@
-## Update NodeOS or Container runtime for Longhorn v1.0.0
+For Longhorn v1.0.0
+
+## Update NodeOS or Container runtime
 
 Currently, it's recommended to shut down the workloads with Longhorn volume before performing the node maintenance. Otherwise, it might cause unnecessary replica failure during the node down period.
 
@@ -22,8 +24,23 @@ If the maintenance are performed on multiple nodes, we suggest keeping `Replica 
 
 ## Update Kubernetes
 
-What's the recommended process to update Kubernetes for Rancher?
+The user can follow Rancher's Kubernetes upgrade guide to upgrade Kubernetes.
 
-## Add/remove Disk
+The only thing is, we don't recommend to `drain` the node if possible.
 
-## Add/remove Node
+## Remove a disk
+To remove a disk:
+1. Disable the disk scheduling
+1. Delete all the replicas on the disk
+    1. It's recommended to do it one by one since this step will trigger the replica rebuild.
+    1. [Upcoming feature] Replica eviction feature can also help here.
+1. Once all the replicas are deleted, delete the disk.
+
+## Remove Node
+To remove a node:
+1. Disable the disk scheduling
+1. Delete all the replicas on the node
+    1. It's recommended to do it one by one since this step will trigger the replica rebuild.
+    1. [Upcoming feature] Replica eviction feature can also help here.
+1. Once all the replicas are deleted, remove the node from Kubernetes, using `kubectl delete node <node-name>`
+1. Once the node removed from Kubernetes, delete the node in Longhorn.
