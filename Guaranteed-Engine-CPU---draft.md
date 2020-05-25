@@ -1,0 +1,7 @@
+Longhorn uses CPU resources on the node to provide access to the Longhorn Volume. Since Longhorn exposes the Volume as a block device, it's critical to ensure the Longhorn Engine processes have enough CPU to satisfy the latency requirement of the Linux system.
+
+`Guaranteed Engine CPU` option will request Kubernetes to reserve a certain amount of CPU for Longhorn Instance Manager Pods, which contains the running processes. There are normally two Instance Manager Pods per node: one for the engine processes, another one for the replica processes. But when the Longhorn is upgrading from an old version of Instance Manager to a new version, there can be at most **four** Pods request the reserved CPU on the node. Take other Kubernetes system components' CPU reservation request into consideration, we recommended to at least have **eight** times of the amount of CPU as in the setting.
+
+For example, if the setting value is `0.25` or `250m`, that means you must have at least `0.25 * 8 = 2` VCPU per node, otherwise, the new Instance Manager Pods may fail to start.
+
+Warning: the setting should be changed only when all the volumes on the nodes are detached. Change the setting will result in all the Instance Manager Pods restarts, which will automatically detach all the attached volumes and cause workload outage.
