@@ -43,7 +43,7 @@ Longhorn uses the disks on the node to store the replica data. By default, the d
    ```
    docker run -v /dev:/host/dev -v /proc:/host/proc -v /var/lib/longhorn/replicas/pvc-06b4a8a8-b51d-42c6-a8cc-d8c8d6bc65bc-d890efb2:/volume --privileged longhornio/longhorn-engine:v1.0.0 launch-simple-longhorn pvc-06b4a8a8-b51d-42c6-a8cc-d8c8d6bc65bc 1073741824 
    ```
-6. Now you should have a block device created on `/dev/longhorn/<volume_name>` for this device. E.g. `/dev/longhorn/pvc-06b4a8a8-b51d-42c6-a8cc-d8c8d6bc65bc` for the example above. Feel free to mount that block device to get back the data.
+6. Now you should have a block device created on `/dev/longhorn/<volume_name>` for this device. E.g. `/dev/longhorn/pvc-06b4a8a8-b51d-42c6-a8cc-d8c8d6bc65bc` for the example above. Now you can mount the block device to get the access to the data.
 
    **It's recommended using `mount -o ro` to mount the directory as `readonly` to avoid accidental change of the volume content**.
 7. After done accessing the volume content. Use `docker stop` to stop the container. The block device should disappear from `/dev/longhorn/` directory after the container stopped.
