@@ -1,7 +1,5 @@
 ## Restore volume from a single replica
-### Scenario
-
-### Process to fix
+At https://github.com/yasker/longhorn/wiki/Restore-volume-from-a-single-replica-%5BDRAFT%5D
 
 ## Identify the corrupted replica
 ### Scenario
