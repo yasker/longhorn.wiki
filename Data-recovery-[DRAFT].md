@@ -5,8 +5,8 @@ https://github.com/yasker/longhorn/wiki/Restore-volume-from-a-single-replica-%5B
 https://github.com/yasker/longhorn/wiki/Identify-the-corrupted-replica-%5BDRAFT%5D
 
 ## Recover from disk full
-### Scenario
+[TODO]
 
-### Process to fix
-
+## Revert back to a usable snapshot
+[TODO]
 
