@@ -7,6 +7,6 @@ https://github.com/yasker/longhorn/wiki/Identify-the-corrupted-replica-%5BDRAFT%
 ## Recover from disk full
 https://github.com/yasker/longhorn/wiki/Recover-from-disk-full-%5BDRAFT%5D
 
-## Revert back to a usable snapshot
+## Identify the reason for data corruption
 [TODO]
 
